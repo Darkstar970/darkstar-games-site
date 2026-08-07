@@ -3,164 +3,461 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Darkstar Games — Create. Play. Rule the Future.</title>
-<meta name="description" content="Darkstar Games is an independent game studio building immersive open-world adventures, action games, and next-generation experiences.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<title>Darkstar Games | Deep Liquid Glass</title>
+
+<style>
+:root {
+  --bg-dark: #010103;
+  --glass-bg: rgba(255, 255, 255, 0.02);
+  --glass-bg-dense: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.15) rgba(255, 255, 255, 0.05) rgba(255, 255, 255, 0.02) rgba(255, 255, 255, 0.12);
+  --glass-border-hover: rgba(0, 255, 204, 0.5) rgba(0, 255, 204, 0.2) rgba(0, 255, 204, 0.1) rgba(0, 255, 204, 0.4);
+  --accent-cyan: #00ffcc;
+  --accent-purple: #bd5eff;
+  --accent-glow: rgba(0, 255, 204, 0.25);
+  --text-main: #f8fafc;
+  --cursor-x: 0px;
+  --cursor-y: 0px;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* --- LIQUID UNDERLAY SYSTEM --- */
+.bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -3;
+  background: radial-gradient(circle at 50% 50%, #08081a, var(--bg-dark));
+  overflow: hidden;
+}
+
+/* High Refraction Dynamic Light Nodes */
+.cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0, 255, 204, 0.12) 0%, rgba(189, 94, 255, 0.06) 40%, transparent 70%);
+  transform: translate(calc(var(--cursor-x) - 250px), calc(var(--cursor-y) - 250px));
+  pointer-events: none;
+  z-index: -2;
+  transition: transform 0.08s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.blob {
+  position: absolute;
+  background: linear-gradient(135deg, rgba(0, 255, 204, 0.2), rgba(189, 94, 255, 0.2));
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  filter: blur(60px);
+  animation: liquidMorph 20s infinite alternate ease-in-out;
+}
+.blob-1 { width: 700px; height: 700px; top: -15%; left: -10%; }
+.blob-2 { width: 600px; height: 600px; bottom: -15%; right: -10%; animation-delay: -6s; animation-duration: 25s;}
+
+@keyframes liquidMorph {
+  0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: translate(0px, 0px) scale(1); }
+  50% { border-radius: 50% 50% 30% 70% / 50% 60% 40% 60%; transform: translate(80px, 40px) scale(1.2); }
+  100% { border-radius: 60% 40% 60% 40% / 40% 50% 50% 60%; transform: translate(-40px, -60px) scale(0.9); }
+}
+
+/* Floating Structural Glass Shards behind main panels to demonstrate deep refraction */
+.glass-shard {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 30px;
+  animation: drift 25s infinite linear;
+}
+.shard-1 { width: 250px; height: 250px; top: 20%; left: 15%; }
+.shard-2 { width: 350px; height: 200px; top: 65%; right: 10%; animation-delay: -7s;}
+
+@keyframes drift {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-100px) rotate(360deg); }
+}
+
+/* --- THE ULTRA LIQUID GLASS CORE --- */
+.heavy-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(40px) saturate(220%);
+  -webkit-backdrop-filter: blur(40px) saturate(220%);
+  border-style: solid;
+  border-width: 2px 1px 1px 2px;
+  border-color: var(--glass-border);
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.4), 
+    inset 0 2px 4px rgba(255, 255, 255, 0.15), 
+    inset 0 -10px 20px rgba(0, 0, 0, 0.2);
+  transition: border-color 0.5s, box-shadow 0.5s, transform 0.1s ease-out;
+  transform-style: preserve-3d;
+}
+
+.heavy-glass:hover {
+  background: var(--glass-bg-dense);
+  border-color: var(--glass-border-hover);
+  box-shadow: 
+    0 25px 60px var(--accent-glow), 
+    inset 0 4px 8px rgba(255, 255, 255, 0.3),
+    inset 0 -5px 15px rgba(255, 255, 255, 0.03);
+}
+
+/* Fine-grain noise matrix overlay to give texture to smooth glass surfaces */
+.noise-matrix {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* --- HEADER / NAVIGATION --- */
+header {
+  position: fixed;
+  width: calc(100% - 60px);
+  top: 30px;
+  left: 30px;
+  z-index: 100;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 40px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  background: linear-gradient(90deg, #ffffff, var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(255,255,255,0.1));
+}
+
+nav { display: flex; gap: 15px; }
+
+.nav-link {
+  color: #94a3b8;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  padding: 10px 24px;
+  border-radius: 30px;
+  transition: all 0.3s;
+}
+.nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,0.2);
+}
+
+/* --- HERO SYSTEM --- */
+.hero {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.hero-panel {
+  padding: 80px 100px;
+  border-radius: 40px;
+  text-align: center;
+  max-width: 900px;
+}
+
+.hero h2 {
+  font-size: 72px;
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  transform: translateZ(50px);
+}
+
+.hero h2 span {
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  margin: 35px 0 0 0;
+  font-size: 20px;
+  color: #cbd5e1;
+  letter-spacing: 0.5px;
+  transform: translateZ(25px);
+}
+
+/* --- SECTIONS --- */
+.section {
+  padding: 160px 20px;
+  max-width: 1050px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+.section h2 {
+  font-size: 42px;
+  margin-bottom: 50px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+/* --- CARDS & PANELS --- */
+.card-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 60px;
+}
+
+.card {
+  padding: 60px 50px;
+  width: 100%;
+  max-width: 550px;
+  border-radius: 36px;
+  cursor: pointer;
+}
+
+.card h3 {
+  font-size: 30px;
+  margin: 0 0 20px 0;
+  color: var(--accent-cyan);
+  transform: translateZ(40px);
+}
+
+.card p {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #94a3b8;
+  margin: 0;
+  transform: translateZ(20px);
+}
+
+/* Thick Cut Glass Trigger Buttons */
+.glass-btn {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 14px 36px;
+  border-radius: 24px;
+  text-decoration: none;
+  font-weight: 700;
+  color: #fff;
+  border-style: solid;
+  border-width: 2px 1px 1px 2px;
+  border-color: rgba(255,255,255,0.2) rgba(255,255,255,0.05) rgba(255,255,255,0.02) rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(10px);
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.1);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.glass-btn:hover {
+  background: rgba(0, 255, 204, 0.15);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 15px 30px var(--accent-glow), inset 0 2px 4px rgba(255,255,255,0.4);
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* --- SCROLL TRANSITIONS --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(80px);
+  filter: blur(15px);
+  transition: all 1.2s cubic-bezier(0.215, 0.610, 0.355, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+footer {
+  text-align: center;
+  padding: 50px;
+  margin-top: 120px;
+  border-radius: 40px 40px 0 0;
+}
+
+@media(max-width: 768px) {
+  header { width: 100%; top: 0; left: 0; border-radius: 0; padding: 20px; }
+  .hero h2 { font-size: 44px; }
+  .hero-panel { padding: 50px 25px; }
+}
+</style>
+
 </head>
 <body>
 
-<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="noise-matrix"></div>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a href="#top" class="wordmark">DARKSTAR<span class="wordmark-accent">GAMES</span></a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="#top">Home</a>
-      <a href="#games">Games</a>
-      <a href="#news">News</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
+<!-- Background Engine Layer -->
+<div class="bg-canvas">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+</div>
+<div class="cursor-glow" id="glowNode"></div>
+
+<!-- Independent Structural Glass elements to visually slide behind blocks -->
+<div class="glass-shard shard-1"></div>
+<div class="glass-shard shard-2"></div>
+
+<header class="heavy-glass">
+  <h1 class="scramble-text" data-value="DARKSTAR GAMES">DARKSTAR GAMES</h1>
+  <nav>
+    <a href="#about" class="nav-link">About</a>
+    <a href="#games" class="nav-link">Games</a>
+    <a href="#contact" class="nav-link">Contact</a>
+  </nav>
 </header>
 
-<main id="top">
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap hero-inner fade-in">
-      <h1 class="hero-title">DARKSTAR GAMES</h1>
-      <p class="hero-tagline">Create. Play. Rule the Future.</p>
-      <p class="hero-sub">
-        Darkstar Games is an independent game studio building immersive
-        open-world adventures, action games, and next-generation experiences.
-      </p>
-      <div class="hero-cta">
-        <a href="#games" class="btn btn-primary">🎮 Explore Games</a>
-        <a href="#community" class="btn btn-ghost">🚀 Join the Community</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURED GAME -->
-  <section class="featured" id="featured">
-    <div class="wrap">
-      <div class="featured-card glass fade-in">
-        <span class="eyebrow">Featured Game</span>
-        <h2 class="featured-title">Grand Street Zimbabwe</h2>
-        <p class="featured-desc">
-          A next-generation open-world crime adventure inspired by Zimbabwe's
-          cities, culture, and landscapes.
-        </p>
-        <ul class="feature-list">
-          <li>Massive open world</li>
-          <li>Dynamic weather</li>
-          <li>Story mode</li>
-          <li>Vehicles and customization</li>
-          <li>Missions and side activities</li>
-          <li>Beautiful graphics</li>
-        </ul>
-        <a href="#community" class="btn btn-primary">Wishlist Now</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- UPCOMING GAMES -->
-  <section class="upcoming" id="games">
-    <div class="wrap">
-      <div class="section-head fade-in">
-        <h2>Upcoming Games</h2>
-      </div>
-      <div class="game-grid">
-        <article class="game-card glass fade-in">
-          <span class="game-icon" aria-hidden="true">🏴</span>
-          <h3>Last Pirate</h3>
-        </article>
-        <article class="game-card glass fade-in">
-          <span class="game-icon" aria-hidden="true">🧟</span>
-          <h3>Alive: Outbreak</h3>
-        </article>
-        <article class="game-card glass fade-in">
-          <span class="game-icon" aria-hidden="true">🌌</span>
-          <h3>Project Darkstar</h3>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY DARKSTAR -->
-  <section class="why">
-    <div class="wrap">
-      <div class="section-head fade-in">
-        <h2>Why Darkstar?</h2>
-      </div>
-      <ul class="why-grid">
-        <li class="why-item glass fade-in">High-quality graphics</li>
-        <li class="why-item glass fade-in">Original gameplay</li>
-        <li class="why-item glass fade-in">Community-driven development</li>
-        <li class="why-item glass fade-in">Cross-platform support</li>
-        <li class="why-item glass fade-in">Regular updates</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- NEWS -->
-  <section class="news" id="news">
-    <div class="wrap">
-      <div class="section-head fade-in">
-        <h2>News</h2>
-      </div>
-      <div class="news-grid">
-        <article class="news-card glass fade-in">
-          <h3>Development Update #1</h3>
-          <p>Grand Street Zimbabwe enters early development.</p>
-        </article>
-        <article class="news-card glass fade-in">
-          <h3>Development Update #2</h3>
-          <p>New gameplay screenshots coming soon.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMMUNITY / NEWSLETTER -->
-  <section class="community" id="community">
-    <div class="wrap community-inner fade-in">
-      <h2>Join Our Community</h2>
-      <p>Stay updated with exclusive news, trailers, and beta testing opportunities.</p>
-      <form class="subscribe-form" id="subscribeForm">
-        <input type="email" class="subscribe-input" placeholder="Enter your email..." aria-label="Email address" required>
-        <button type="submit" class="btn btn-primary">Subscribe</button>
-      </form>
-      <p class="subscribe-note" id="subscribeNote" role="status"></p>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-footer" id="contact">
-  <div class="wrap footer-inner">
-    <div class="footer-brand">
-      <span class="wordmark">DARKSTAR<span class="wordmark-accent">GAMES</span></span>
-      <p>&copy; <span id="year"></span> Darkstar Games. All Rights Reserved.</p>
-    </div>
-    <nav class="footer-links" aria-label="Footer">
-      <a href="#top">Home</a>
-      <a href="#games">Games</a>
-      <a href="#news">News</a>
-      <a href="#contact">Careers</a>
-      <a href="#contact">Contact</a>
-      <a href="#contact">Privacy Policy</a>
-    </nav>
+<div class="hero">
+  <div class="hero-panel heavy-glass tilt-element">
+    <h2 class="scramble-text" data-value="BUILD BEYOND REALITY">BUILD <span>BEYOND</span> REALITY</h2>
+    <p>Independent studio engineering high-fidelity digital infrastructure and premium gaming layers.</p>
   </div>
+</div>
+
+<div id="about" class="section reveal">
+  <h2 class="scramble-text" data-value="ABOUT THE STUDIO">ABOUT THE STUDIO</h2>
+  <p style="max-width: 750px; margin: 0 auto; color: #cbd5e1; font-size: 19px; line-height: 1.9;">
+    Darkstar Games is an independent game development studio focused on creating immersive and innovative gaming experiences. We build dense, heavily reactive tactical environments designed to push modern render layers to their maximum potential.
+  </p>
+</div>
+
+<div id="games" class="section reveal">
+  <h2 class="scramble-text" data-value="ACTIVE CHANNELS">ACTIVE CHANNELS</h2>
+  <div class="card-container">
+    <div class="card heavy-glass tilt-element">
+      <h3>COMING SOON</h3>
+      <p>New mobile and PC games are currently in active development. High-fidelity mechanics built inside responsive structural physics fields.</p>
+      <a href="#" class="glass-btn">Initialize Pipeline</a>
+    </div>
+  </div>
+</div>
+
+<div id="contact" class="section reveal">
+  <h2 class="scramble-text" data-value="RELAY DATA">RELAY DATA</h2>
+  <p style="color: #94a3b8; margin-bottom: 30px;">Direct gateway for architectural verification or developer data transmission.</p>
+  <div class="glass-btn" style="color: var(--accent-cyan); font-family: monospace; font-size: 16px;">cosmasbandamalindi@gmail.com</div>
+</div>
+
+<footer class="heavy-glass">
+  <p style="color: #475569; margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 1px;">&copy; 2026 DARKSTAR GAMES. SYSTEM HIGH-FROST RENDER COMPLETE.</p>
 </footer>
 
-<script src="script.js"></script>
+<script>
+  /* --- LIGHT EMISSION POSITION TRACKER --- */
+  const glowNode = document.getElementById('glowNode');
+  window.addEventListener('mousemove', (e) => {
+    document.documentElement.style.setProperty('--cursor-x', `${e.clientX}px`);
+    document.documentElement.style.setProperty('--cursor-y', `${e.clientY}px`);
+  });
+
+  /* --- PHYSICAL 3D TIMBER INTERACTIVE ENGINE --- */
+  const tiltElements = document.querySelectorAll('.tilt-element');
+  
+  tiltElements.forEach(element => {
+    element.addEventListener('mousemove', (e) => {
+      const rect = element.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      
+      const xc = rect.width / 2;
+      const yc = rect.height / 2;
+      
+      const angleX = (yc - y) / 14;
+      const angleY = (x - xc) / 14;
+      
+      element.style.transform = `rotateX(${angleX}deg) rotateY(${angleY}deg) scale(1.015)`;
+    });
+    
+    element.addEventListener('mouseleave', () => {
+      element.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+    });
+  });
+
+  /* --- GLITCH DECRYPTION MATRIX INJECTOR --- */
+  const matrixLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*+=?";
+  
+  function runDecryption(element) {
+    let tick = 0;
+    clearInterval(element.cryptoTimer);
+    const targetValue = element.dataset.value;
+    
+    element.cryptoTimer = setInterval(() => {
+      element.innerHTML = targetValue
+        .split("")
+        .map((char, index) => {
+          if(index < tick) {
+            return targetValue[index];
+          }
+          if(char === " ") return " ";
+          return matrixLetters[Math.floor(Math.random() * matrixLetters.length)];
+        })
+        .join("");
+      
+      if(tick >= targetValue.length){ 
+        clearInterval(element.cryptoTimer);
+        if(targetValue.includes("BEYOND")) {
+          element.innerHTML = 'BUILD <span>BEYOND</span> REALITY';
+        }
+      }
+      tick += 1 / 2;
+    }, 20);
+  }
+
+  // Auto trigger viewport zero scramble
+  document.querySelectorAll('.scramble-text').forEach(el => {
+    if(el.closest('.hero')) runDecryption(el);
+  });
+
+  /* --- STREAM OBSERVATION ROUTER --- */
+  const revealItems = document.querySelectorAll('.reveal');
+  const scrollConfig = { threshold: 0.1, rootMargin: "0px 0px -60px 0px" };
+
+  const systemObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        const internalTitle = entry.target.querySelector('.scramble-text');
+        if(internalTitle) runDecryption(internalTitle);
+        systemObserver.unobserve(entry.target);
+      }
+    });
+  }, scrollConfig);
+
+  revealItems.forEach(item => systemObserver.observe(item));
+</script>
+
 </body>
 </html>
