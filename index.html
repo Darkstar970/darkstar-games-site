@@ -3,28 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Darkstar Games — Independent Studio</title>
-<meta name="description" content="Darkstar Games is an independent studio building CORSAIR, Echoes of Yokai, Flood Blast, GridFlash, IDA and more.">
+<title>Darkstar Games — Create. Play. Rule the Future.</title>
+<meta name="description" content="Darkstar Games is an independent game studio building immersive open-world adventures, action games, and next-generation experiences.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="noise-overlay" aria-hidden="true"></div>
+<canvas id="starfield" aria-hidden="true"></canvas>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a href="#top" class="wordmark">
-      <span class="wordmark-icon" aria-hidden="true">&#9670;</span>
-      DARKSTAR<span class="wordmark-thin">GAMES</span>
-    </a>
+    <a href="#top" class="wordmark">DARKSTAR<span class="wordmark-accent">GAMES</span></a>
     <nav class="site-nav" aria-label="Primary">
-      <a href="#roster">Roster</a>
-      <a href="#studio">Studio</a>
-      <a href="#transmission">Contact</a>
+      <a href="#top">Home</a>
+      <a href="#games">Games</a>
+      <a href="#news">News</a>
+      <a href="#contact">Contact</a>
     </nav>
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -36,218 +34,130 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="wrap hero-inner">
-      <div class="callsign-row">
-        <span class="callsign-tag">CALLSIGN // DARKSTAR</span>
-        <span class="callsign-tag callsign-status">
-          <span class="status-dot" aria-hidden="true"></span> ACTIVE STUDIO
-        </span>
-      </div>
-      <h1 class="hero-title">
-        WE BUILD<br>
-        <span class="hero-title-accent">WORLDS THAT</span><br>
-        FLY DARK.
-      </h1>
+    <div class="wrap hero-inner fade-in">
+      <h1 class="hero-title">DARKSTAR GAMES</h1>
+      <p class="hero-tagline">Create. Play. Rule the Future.</p>
       <p class="hero-sub">
-        Darkstar Games is a one-operator studio out of Zimbabwe, shipping original
-        titles across PC and mobile &mdash; from pirate seas to yokai temples to
-        pure reflex arcade. No committee. No template. Just builds.
+        Darkstar Games is an independent game studio building immersive
+        open-world adventures, action games, and next-generation experiences.
       </p>
       <div class="hero-cta">
-        <a href="#roster" class="btn btn-primary">View the Roster</a>
-        <a href="#transmission" class="btn btn-ghost">Get in Touch</a>
+        <a href="#games" class="btn btn-primary">🎮 Explore Games</a>
+        <a href="#community" class="btn btn-ghost">🚀 Join the Community</a>
       </div>
-    </div>
-
-    <div class="signal-bar" aria-hidden="true">
-      <div class="signal-line"></div>
-      <div class="signal-blip"></div>
-      <div class="signal-readout" id="signalReadout">SCANNING&nbsp;SECTOR&nbsp;01</div>
     </div>
   </section>
 
-  <!-- ROSTER -->
-  <section class="roster" id="roster">
+  <!-- FEATURED GAME -->
+  <section class="featured" id="featured">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">FILE 01</span>
-        <h2>Mission Roster</h2>
-        <p class="section-desc">Seven titles, seven dossiers. Status current as of last transmission.</p>
-      </div>
-
-      <div class="dossier-grid">
-
-        <article class="dossier">
-          <div class="dossier-top">
-            <span class="dossier-status status-live">STATUS: LIVE</span>
-            <span class="dossier-class">CLASS: NAVAL / OPEN WORLD</span>
-          </div>
-          <h3 class="dossier-title">CORSAIR</h3>
-          <p class="dossier-desc">
-            An open-world pirate saga across a living archipelago. Chart your own
-            waters under real PBR ocean shaders and take a ship of your own design
-            into every horizon.
-          </p>
-          <div class="dossier-foot">
-            <span class="dossier-tag">Godot 4</span>
-            <span class="dossier-tag">Terrain3D</span>
-            <span class="dossier-tag">PC</span>
-          </div>
-        </article>
-
-        <article class="dossier">
-          <div class="dossier-top">
-            <span class="dossier-status status-dev">STATUS: IN DEVELOPMENT</span>
-            <span class="dossier-class">CLASS: THIRD-PERSON SHOOTER</span>
-          </div>
-          <h3 class="dossier-title">ECHOES OF YOKAI</h3>
-          <p class="dossier-desc">
-            A Japanese-themed third-person shooter drawn in red, white, grey,
-            black and gold. Spirits, steel, and a shrine that remembers every
-            shot fired within its walls.
-          </p>
-          <div class="dossier-foot">
-            <span class="dossier-tag">Godot 4</span>
-            <span class="dossier-tag">PC</span>
-          </div>
-        </article>
-
-        <article class="dossier">
-          <div class="dossier-top">
-            <span class="dossier-status status-live">STATUS: LIVE</span>
-            <span class="dossier-class">CLASS: PUZZLE</span>
-          </div>
-          <h3 class="dossier-title">FLOOD BLAST</h3>
-          <p class="dossier-desc">
-            A color-flooding puzzle built for quick hands and quicker thinking.
-            Clear the board before the board clears you.
-          </p>
-          <div class="dossier-foot">
-            <span class="dossier-tag">Flutter</span>
-            <span class="dossier-tag">Android</span>
-          </div>
-        </article>
-
-        <article class="dossier">
-          <div class="dossier-top">
-            <span class="dossier-status status-live">STATUS: LIVE</span>
-            <span class="dossier-class">CLASS: ARCADE</span>
-          </div>
-          <h3 class="dossier-title">GRIDFLASH</h3>
-          <p class="dossier-desc">
-            Tap-timed grid arcade action. The grid moves fast, the margin for
-            error doesn't &mdash; every run is a new personal best or a new lesson.
-          </p>
-          <div class="dossier-foot">
-            <span class="dossier-tag">Flutter</span>
-            <span class="dossier-tag">Android</span>
-          </div>
-        </article>
-
-        <article class="dossier">
-          <div class="dossier-top">
-            <span class="dossier-status status-dev">STATUS: IN DEVELOPMENT</span>
-            <span class="dossier-class">CLASS: SURVIVAL ARENA</span>
-          </div>
-          <h3 class="dossier-title">IDA</h3>
-          <p class="dossier-desc">
-            Infinite Dodge Arena. One arena, infinite waves, one rule &mdash;
-            don't get hit. A pure test of reflex, dressed down to essentials.
-          </p>
-          <div class="dossier-foot">
-            <span class="dossier-tag">Flutter</span>
-            <span class="dossier-tag">Android</span>
-          </div>
-        </article>
-
-        <article class="dossier">
-          <div class="dossier-top">
-            <span class="dossier-status status-dev">STATUS: IN DEVELOPMENT</span>
-            <span class="dossier-class">CLASS: DRIVING</span>
-          </div>
-          <h3 class="dossier-title">DARKSTAR DRIVE</h3>
-          <p class="dossier-desc">
-            The studio's namesake project. Details still classified &mdash;
-            expect high velocity and a soundtrack built to match.
-          </p>
-          <div class="dossier-foot">
-            <span class="dossier-tag">Godot 4</span>
-          </div>
-        </article>
-
-        <article class="dossier">
-          <div class="dossier-top">
-            <span class="dossier-status status-classified">STATUS: CLASSIFIED</span>
-            <span class="dossier-class">CLASS: UNDISCLOSED</span>
-          </div>
-          <h3 class="dossier-title">SOARYN</h3>
-          <p class="dossier-desc">
-            Still under wraps. Dossier will unseal closer to reveal &mdash;
-            check back for a transmission.
-          </p>
-          <div class="dossier-foot">
-            <span class="dossier-tag">TBA</span>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- STUDIO -->
-  <section class="studio" id="studio">
-    <div class="wrap studio-inner">
-      <div class="section-head">
-        <span class="eyebrow">FILE 02</span>
-        <h2>The Studio</h2>
-      </div>
-      <div class="studio-grid">
-        <div class="studio-copy">
-          <p>
-            Darkstar Games is built and run by one developer working out of
-            Zimbabwe &mdash; engineering, art, sound direction, and shipping,
-            end to end. Every title on the roster is built in Godot 4 or
-            Flutter, with Blender handling anything that needs to exist in
-            three dimensions first.
-          </p>
-          <p>
-            The house style is gold on black: precise, a little military,
-            never neon. It's a studio identity built the same way the games
-            are &mdash; by hand, on hardware that isn't always cooperative,
-            shipped anyway.
-          </p>
-        </div>
-        <ul class="studio-stats">
-          <li><span class="stat-num">7</span><span class="stat-label">Titles in the roster</span></li>
-          <li><span class="stat-num">1</span><span class="stat-label">Operator, start to ship</span></li>
-          <li><span class="stat-num">2</span><span class="stat-label">Engines &mdash; Godot 4 &amp; Flutter</span></li>
+      <div class="featured-card glass fade-in">
+        <span class="eyebrow">Featured Game</span>
+        <h2 class="featured-title">Grand Street Zimbabwe</h2>
+        <p class="featured-desc">
+          A next-generation open-world crime adventure inspired by Zimbabwe's
+          cities, culture, and landscapes.
+        </p>
+        <ul class="feature-list">
+          <li>Massive open world</li>
+          <li>Dynamic weather</li>
+          <li>Story mode</li>
+          <li>Vehicles and customization</li>
+          <li>Missions and side activities</li>
+          <li>Beautiful graphics</li>
         </ul>
+        <a href="#community" class="btn btn-primary">Wishlist Now</a>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="transmission" id="transmission">
-    <div class="wrap transmission-inner">
-      <span class="eyebrow">FILE 03</span>
-      <h2>Open a Channel</h2>
-      <p class="section-desc">
-        For press, publishing, or just to say the ocean shader looked good &mdash;
-        reach out.
-      </p>
-      <div class="transmission-links">
-        <a href="https://www.youtube.com/@OFFICIALDarkstarGames" class="btn btn-primary" target="_blank" rel="noopener">YouTube Channel</a>
-        <a href="mailto:hello@darkstargames.dev" class="btn btn-ghost">hello@darkstargames.dev</a>
+  <!-- UPCOMING GAMES -->
+  <section class="upcoming" id="games">
+    <div class="wrap">
+      <div class="section-head fade-in">
+        <h2>Upcoming Games</h2>
       </div>
+      <div class="game-grid">
+        <article class="game-card glass fade-in">
+          <span class="game-icon" aria-hidden="true">🏴</span>
+          <h3>Last Pirate</h3>
+        </article>
+        <article class="game-card glass fade-in">
+          <span class="game-icon" aria-hidden="true">🧟</span>
+          <h3>Alive: Outbreak</h3>
+        </article>
+        <article class="game-card glass fade-in">
+          <span class="game-icon" aria-hidden="true">🌌</span>
+          <h3>Project Darkstar</h3>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY DARKSTAR -->
+  <section class="why">
+    <div class="wrap">
+      <div class="section-head fade-in">
+        <h2>Why Darkstar?</h2>
+      </div>
+      <ul class="why-grid">
+        <li class="why-item glass fade-in">High-quality graphics</li>
+        <li class="why-item glass fade-in">Original gameplay</li>
+        <li class="why-item glass fade-in">Community-driven development</li>
+        <li class="why-item glass fade-in">Cross-platform support</li>
+        <li class="why-item glass fade-in">Regular updates</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="news" id="news">
+    <div class="wrap">
+      <div class="section-head fade-in">
+        <h2>News</h2>
+      </div>
+      <div class="news-grid">
+        <article class="news-card glass fade-in">
+          <h3>Development Update #1</h3>
+          <p>Grand Street Zimbabwe enters early development.</p>
+        </article>
+        <article class="news-card glass fade-in">
+          <h3>Development Update #2</h3>
+          <p>New gameplay screenshots coming soon.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY / NEWSLETTER -->
+  <section class="community" id="community">
+    <div class="wrap community-inner fade-in">
+      <h2>Join Our Community</h2>
+      <p>Stay updated with exclusive news, trailers, and beta testing opportunities.</p>
+      <form class="subscribe-form" id="subscribeForm">
+        <input type="email" class="subscribe-input" placeholder="Enter your email..." aria-label="Email address" required>
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+      <p class="subscribe-note" id="subscribeNote" role="status"></p>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer">
+<footer class="site-footer" id="contact">
   <div class="wrap footer-inner">
-    <span>&copy; <span id="year"></span> Darkstar Games. All transmissions logged.</span>
-    <span class="footer-coords">18.4241&deg; S, 29.9973&deg; E</span>
+    <div class="footer-brand">
+      <span class="wordmark">DARKSTAR<span class="wordmark-accent">GAMES</span></span>
+      <p>&copy; <span id="year"></span> Darkstar Games. All Rights Reserved.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="#top">Home</a>
+      <a href="#games">Games</a>
+      <a href="#news">News</a>
+      <a href="#contact">Careers</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact">Privacy Policy</a>
+    </nav>
   </div>
 </footer>
 
