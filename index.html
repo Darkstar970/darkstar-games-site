@@ -68,7 +68,7 @@ body {
   position: absolute;
   background: linear-gradient(135deg, rgba(0, 255, 204, 0.2), rgba(189, 94, 255, 0.2));
   border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
-  filter: blur(60px);
+  filter: blur(28px);
   animation: liquidMorph 20s infinite alternate ease-in-out;
 }
 .blob-1 { width: 700px; height: 700px; top: -15%; left: -10%; }
@@ -85,8 +85,8 @@ body {
   position: absolute;
   background: rgba(255, 255, 255, 0.01);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   z-index: -1;
   pointer-events: none;
   border-radius: 30px;
@@ -103,8 +103,9 @@ body {
 /* --- THE ULTRA LIQUID GLASS CORE --- */
 .heavy-glass {
   background: var(--glass-bg);
-  backdrop-filter: blur(40px) saturate(220%);
-  -webkit-backdrop-filter: blur(40px) saturate(220%);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  /* Top, Right, Bottom, Left simulated thickness border */
   border-style: solid;
   border-width: 2px 1px 1px 2px;
   border-color: var(--glass-border);
@@ -276,7 +277,7 @@ nav { display: flex; gap: 15px; }
   border-width: 2px 1px 1px 2px;
   border-color: rgba(255,255,255,0.2) rgba(255,255,255,0.05) rgba(255,255,255,0.02) rgba(255,255,255,0.15);
   background: rgba(255,255,255,0.02);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(6px);
   box-shadow: inset 0 2px 4px rgba(255,255,255,0.1);
   transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
@@ -291,7 +292,7 @@ nav { display: flex; gap: 15px; }
 .reveal {
   opacity: 0;
   transform: translateY(80px);
-  filter: blur(15px);
+  filter: blur(8px);
   transition: all 1.2s cubic-bezier(0.215, 0.610, 0.355, 1);
 }
 
@@ -376,12 +377,16 @@ footer {
 </footer>
 
 <script>
-  /* --- LIGHT EMISSION POSITION TRACKER --- */
-  const glowNode = document.getElementById('glowNode');
-  window.addEventListener('mousemove', (e) => {
-    document.documentElement.style.setProperty('--cursor-x', `${e.clientX}px`);
-    document.documentElement.style.setProperty('--cursor-y', `${e.clientY}px`);
-  });
+  /* --- LIGHT EMISSION POSITION TRACKER (skip on touch devices) --- */
+  const isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
+  if (!isTouch) {
+    window.addEventListener('mousemove', (e) => {
+      document.documentElement.style.setProperty('--cursor-x', `${e.clientX}px`);
+      document.documentElement.style.setProperty('--cursor-y', `${e.clientY}px`);
+    });
+  } else {
+    document.getElementById('glowNode').style.display = 'none';
+  }
 
   /* --- PHYSICAL 3D TIMBER INTERACTIVE ENGINE --- */
   const tiltElements = document.querySelectorAll('.tilt-element');
@@ -395,7 +400,7 @@ footer {
       const xc = rect.width / 2;
       const yc = rect.height / 2;
       
-      const angleX = (yc - y) / 14;
+      const angleX = (yc - y) / 14; // Tightened rotation matrix for heavier structural look
       const angleY = (x - xc) / 14;
       
       element.style.transform = `rotateX(${angleX}deg) rotateY(${angleY}deg) scale(1.015)`;
