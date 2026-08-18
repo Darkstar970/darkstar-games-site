@@ -1,23 +1,25 @@
 # Darkstar Games — Studio Site
 
-A single-page landing site for Darkstar Games. Gold-on-black, recon-dossier
-theme (nods to the studio name). Pure HTML/CSS/JS — no build step, no
-dependencies beyond Google Fonts.
+A minimal single-page landing site for Darkstar Games. Plain HTML with
+inline CSS — no build step, no frameworks, no JavaScript, no external
+dependencies.
 
 ## Structure
 ```
-index.html      All page content/sections
-styles.css      Design tokens + all styling
-script.js       Mobile nav toggle, footer year, hero readout rotation
+index.html      All page content + styling (inline)
 assets/         favicon.svg (swap in a real logo when ready)
 ```
 
+## Sections
+- **Hero** — "Build Beyond Reality" tagline
+- **About** — studio blurb
+- **Games** — "Coming Soon" card
+- **Contact** — `mailto:` button
+
 ## Things to edit
-- **DARKSTAR DRIVE** and **SOARYN** dossiers use placeholder copy — update
-  `index.html` with real genre/description once ready to reveal them.
-- Swap `hello@darkstargames.dev` and the YouTube link in the "Open a
-  Channel" section for real contact details.
+- The footer copyright year is hardcoded — bump it each new year.
 - Replace `assets/favicon.svg` with a real logo mark if you have one.
+- Update the contact email in the `#contact` section when it changes.
 
 ## Run locally
 Just open `index.html` in a browser, or serve it:
